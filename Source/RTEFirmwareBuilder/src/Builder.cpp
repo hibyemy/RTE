@@ -8,7 +8,12 @@
 #include <iostream>
 #include <sstream>
 #include <thread>
+
+#ifdef _WIN32
+#include <windows.h>
+#else
 #include <unistd.h>
+#endif
 
 namespace RTEFirmwareBuilder {
 
@@ -72,9 +77,15 @@ std::string ToLower(std::string_view s) {
 
 std::optional<std::filesystem::path> SelfExecutablePath() {
     std::array<char, 4096> buf{};
+#ifdef _WIN32
+    DWORD len = GetModuleFileNameA(nullptr, buf.data(), static_cast<DWORD>(buf.size()));
+    if (len == 0 || len >= buf.size()) return std::nullopt;
+    buf[len] = '\0';
+#else
     ssize_t len = readlink("/proc/self/exe", buf.data(), buf.size() - 1);
     if (len <= 0) return std::nullopt;
     buf[static_cast<size_t>(len)] = '\0';
+#endif
     return std::filesystem::canonical(buf.data());
 }
 
