@@ -51,46 +51,6 @@ ID_MAP = {
 }
 
 
-ID_MAP = {
-    # consolidations
-    "hw.adc.phase_currents": "Sensors.PhaseCurrents",
-    "hw.phase_current_reader": "Sensors.PhaseCurrents",
-    "hw.encoder_angle": "Sensors.Encoder",
-    "hw.encoder.decode": "Sensors.Encoder",
-    "control.pi": "Control.Pi",
-    "control.pi_current": "Control.Pi",
-    "var.float": "Values.Var",
-    "var.current": "Values.Var",
-    "constant.current": "Values.Constant",
-    # plain renames
-    "hw.dc_link_voltage": "Sensors.DcLinkVoltage",
-    "hw.phase_voltages": "Sensors.PhaseVoltages",
-    "hw.temperatures": "Sensors.Temperatures",
-    "hw.throttle": "Sensors.Throttle",
-    "hw.digital_in": "Sensors.DigitalIn",
-    "hw.digital_out": "Actuators.DigitalOut",
-    "hw.can_rx": "Sensors.CanRx",
-    "hw.can_tx": "Actuators.CanTx",
-    "hw.pwm.set_duty": "Actuators.PwmOut",
-    "math.clarke": "Transforms.Clarke",
-    "math.park": "Transforms.Park",
-    "math.inverse_clarke": "Transforms.InverseClarke",
-    "math.inverse_park": "Transforms.InversePark",
-    "math.sincos": "Transforms.SinCos",
-    "math.svpwm": "Transforms.Svpwm",
-    "math.encoder_elec_angle": "Transforms.ElecAngle",
-    "math.forced_angle": "Transforms.ForcedAngle",
-    "math.greater": "Logic.Greater",
-    "math.less": "Logic.Less",
-    "math.mux": "Logic.Mux",
-    "control.gate": "Logic.Gate",
-    "control.slew": "Control.Slew",
-    "var.bool": "Values.VarBool",
-    "config.value": "Values.Config",
-    "app.telemetry_log": "Debug.TelemetryLog",
-    "app.telemetry_current_sink": "Debug.TelemetryCurrentSink",
-}
-
 # Ids that are merges of several old types: embedded nodeTypes with these ids
 # are replaced with the canonical template content (older embedded variants
 # can carry mismatched ports/maxInstances/forced domains).
@@ -183,15 +143,6 @@ if __name__ == "__main__":
     total = 0
     for path in sys.argv[1:]:
         n = migrate(path, templates_dir="Assets/NodeTemplates")
-        total += n
-        print(f"{path}: {n} ids rewritten")
-    sys.exit(0 if total or len(sys.argv) > 1 else 1)
-
-
-if __name__ == "__main__":
-    total = 0
-    for path in sys.argv[1:]:
-        n = migrate(path)
         total += n
         print(f"{path}: {n} ids rewritten")
     sys.exit(0 if total or len(sys.argv) > 1 else 1)

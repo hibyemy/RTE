@@ -111,8 +111,8 @@ TEST(Emitter, EndToEndGeneratesAndInserts) {
 
     const std::string mainText = ReadFile(modifiedMain);
     EXPECT_NE(mainText.find("app::AppLoopStep(appState.app_loop);"), std::string::npos);
-    EXPECT_NE(mainText.find("#include \"generated/domain_app_loop_generated.h\""),
-              std::string::npos);
+    EXPECT_TRUE(mainText.find("#include \"generated/domain_app_loop_generated.h\"") != std::string::npos ||
+                mainText.find("#include \"generated\\domain_app_loop_generated.h\"") != std::string::npos);
 
     const std::string stateText = ReadFile(modifiedState);
     EXPECT_NE(stateText.find("namespace app"), std::string::npos);

@@ -12,11 +12,19 @@
         {
           "name": "Value",
           "direction": "output",
-          "type": {"quantity": "dimensionless", "frame": "scalar", "dtype": "f32"}
+          "type": {
+            "quantity": "dimensionless",
+            "frame": "scalar",
+            "dtype": "f32"
+          }
         }
       ],
       "parameterTypes": {
-        "Duty": {"quantity": "dimensionless", "frame": "scalar", "dtype": "f32"}
+        "Duty": {
+          "quantity": "dimensionless",
+          "frame": "scalar",
+          "dtype": "f32"
+        }
       },
       "inlineCode": "Value = Duty;",
       "constructorCode": "",
@@ -24,7 +32,7 @@
       "classDefinition": ""
     },
     {
-      "id": "hw.pwm.set_duty",
+      "id": "Actuators.PwmOut",
       "displayName": "Set PWM Duty Cycles",
       "maxInstances": 1,
       "isEntryPoint": false,
@@ -33,17 +41,29 @@
         {
           "name": "Duty_A",
           "direction": "input",
-          "type": {"quantity": "dimensionless", "frame": "scalar", "dtype": "f32"}
+          "type": {
+            "quantity": "dimensionless",
+            "frame": "scalar",
+            "dtype": "f32"
+          }
         },
         {
           "name": "Duty_B",
           "direction": "input",
-          "type": {"quantity": "dimensionless", "frame": "scalar", "dtype": "f32"}
+          "type": {
+            "quantity": "dimensionless",
+            "frame": "scalar",
+            "dtype": "f32"
+          }
         },
         {
           "name": "Duty_C",
           "direction": "input",
-          "type": {"quantity": "dimensionless", "frame": "scalar", "dtype": "f32"}
+          "type": {
+            "quantity": "dimensionless",
+            "frame": "scalar",
+            "dtype": "f32"
+          }
         }
       ],
       "outputPorts": [],
@@ -54,7 +74,7 @@
       "classDefinition": ""
     },
     {
-      "id": "app.telemetry_log",
+      "id": "Debug.TelemetryLog",
       "displayName": "Telemetry Log",
       "maxInstances": 0,
       "isEntryPoint": false,
@@ -63,12 +83,20 @@
         {
           "name": "Value",
           "direction": "input",
-          "type": {"quantity": "dimensionless", "frame": "scalar", "dtype": "f32"}
+          "type": {
+            "quantity": "dimensionless",
+            "frame": "scalar",
+            "dtype": "f32"
+          }
         }
       ],
       "outputPorts": [],
       "parameterTypes": {
-        "Key": {"quantity": "string", "frame": "scalar", "dtype": "f32"}
+        "Key": {
+          "quantity": "string",
+          "frame": "scalar",
+          "dtype": "f32"
+        }
       },
       "inlineCode": "platform_telemetry_log_f32(Key, Value);",
       "constructorCode": "",
@@ -82,31 +110,49 @@
       "type": "constant.duty",
       "displayName": "Duty U",
       "domain": "tim_isr",
-      "position": {"x": 0.0, "y": 0.0},
-      "parameters": {"Duty": "60.0"}
+      "position": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "parameters": {
+        "Duty": "60.0"
+      }
     },
     {
       "id": "DutyV",
       "type": "constant.duty",
       "displayName": "Duty V",
       "domain": "tim_isr",
-      "position": {"x": 0.0, "y": 120.0},
-      "parameters": {"Duty": "35.0"}
+      "position": {
+        "x": 0.0,
+        "y": 120.0
+      },
+      "parameters": {
+        "Duty": "35.0"
+      }
     },
     {
       "id": "DutyW",
       "type": "constant.duty",
       "displayName": "Duty W",
       "domain": "tim_isr",
-      "position": {"x": 0.0, "y": 240.0},
-      "parameters": {"Duty": "85.0"}
+      "position": {
+        "x": 0.0,
+        "y": 240.0
+      },
+      "parameters": {
+        "Duty": "85.0"
+      }
     },
     {
       "id": "PwmOut",
-      "type": "hw.pwm.set_duty",
+      "type": "Actuators.PwmOut",
       "displayName": "PWM Out",
       "domain": "tim_isr",
-      "position": {"x": 300.0, "y": 120.0},
+      "position": {
+        "x": 300.0,
+        "y": 120.0
+      },
       "parameters": {}
     },
     {
@@ -114,38 +160,72 @@
       "type": "constant.duty",
       "displayName": "Heartbeat Constant",
       "domain": "app_loop",
-      "position": {"x": 0.0, "y": 400.0},
-      "parameters": {"Duty": "1.0"}
+      "position": {
+        "x": 0.0,
+        "y": 400.0
+      },
+      "parameters": {
+        "Duty": "1.0"
+      }
     },
     {
       "id": "LogHeartbeat",
-      "type": "app.telemetry_log",
+      "type": "Debug.TelemetryLog",
       "displayName": "Log Heartbeat",
       "domain": "app_loop",
-      "position": {"x": 300.0, "y": 400.0},
-      "parameters": {"Key": "cg_heartbeat"}
+      "position": {
+        "x": 300.0,
+        "y": 400.0
+      },
+      "parameters": {
+        "Key": "cg_heartbeat"
+      }
     }
   ],
   "connections": [
     {
       "id": "c1",
-      "from": {"nodeId": "DutyU", "portName": "Value"},
-      "to": {"nodeId": "PwmOut", "portName": "Duty_A"}
+      "from": {
+        "nodeId": "DutyU",
+        "portName": "Value"
+      },
+      "to": {
+        "nodeId": "PwmOut",
+        "portName": "Duty_A"
+      }
     },
     {
       "id": "c2",
-      "from": {"nodeId": "DutyV", "portName": "Value"},
-      "to": {"nodeId": "PwmOut", "portName": "Duty_B"}
+      "from": {
+        "nodeId": "DutyV",
+        "portName": "Value"
+      },
+      "to": {
+        "nodeId": "PwmOut",
+        "portName": "Duty_B"
+      }
     },
     {
       "id": "c3",
-      "from": {"nodeId": "DutyW", "portName": "Value"},
-      "to": {"nodeId": "PwmOut", "portName": "Duty_C"}
+      "from": {
+        "nodeId": "DutyW",
+        "portName": "Value"
+      },
+      "to": {
+        "nodeId": "PwmOut",
+        "portName": "Duty_C"
+      }
     },
     {
       "id": "c4",
-      "from": {"nodeId": "Heartbeat", "portName": "Value"},
-      "to": {"nodeId": "LogHeartbeat", "portName": "Value"}
+      "from": {
+        "nodeId": "Heartbeat",
+        "portName": "Value"
+      },
+      "to": {
+        "nodeId": "LogHeartbeat",
+        "portName": "Value"
+      }
     }
   ],
   "bridges": []
